@@ -26,7 +26,7 @@ Back to the [README](../README.md).
 - Roda has no all-users installer release yet (a `roda-*` pre-release with `RodaSetup_x64.exe`, `/S /ALLUSERS`): until then it is
   greyed out in the wizard.
 - The network test's failure paths (no adapter, no address, no DNS) are written but only the "works" path has been exercised.
-- W11DI (driver installer) is not public yet, so you cannot use its tick on the Drivers page.
+- W11DI (driver installer) has no download yet. To use its tick on the Drivers page, build it from [its repository](https://github.com/Erlbon/W11DI) first.
 - The SDI folder is not in the repo (size, third-party files). The start step is untested, and `extra_args` (empty by default)
   would rely on SDI's own command-line options, which are unverified. Where it is looked for, by the wizard and the engine alike:
   the program picked with "Browse for SDI...", the configured folder (`C:\Deploy\SDI`), then `\Deploy\SDI`, `\SDI*`, `\install\SDI*`

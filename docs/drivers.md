@@ -78,13 +78,13 @@ are not in this repository. Command-line switches for them go in `extra_args`, w
 The SDI theme and language fields write `-theme:` and `-lang:` lines into `sdi.cfg`, which SDI uses; whether SDIO reads them the
 same way has not been checked.
 
-### W11DI: the careful driver installer (not public yet)
+### W11DI: the careful driver installer
 
 > [!NOTE]
-> You cannot get W11DI yet: its repository is not public. Use SDI, or drivers collected from a working computer. The rest of
-> this section is for when W11DI is out. It has not been run on a real install yet.
+> W11DI is a pre-release with no download yet: you build it yourself (see "The program" below). It has not been run in a real
+> W11PPI install yet.
 
-W11DI (driver installer, a separate program) reads the same SDI/SDIO driver packs with its own rules and installs headless, with no
+[W11DI](https://github.com/Erlbon/W11DI) (driver installer, a separate program) reads the same SDI/SDIO driver packs with its own rules and installs headless, with no
 window. It came out of a laptop where SDI put a Windows 7-era vendor driver on the USB3 controller and the port stopped working.
 It installs a missing driver only when the match is exact and the driver is made for Windows 10/11; upgrades go only to devices that
 are not core devices (mode `Default`; `Missing` = missing drivers only); working USB, storage, chipset and other core drivers are

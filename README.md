@@ -92,7 +92,7 @@ for. A run with the official image is still to do.
 Real hardware: three installs, through the wizard itself and on Wi-Fi, with all software installed by Chocolatey (before the
 pinget switch of 6 Dec 2026). The driver stage did not run on them (no SDI driver packs were found at the time).
 
-Not verified: driver installation with SDI packs or with W11DI (driver installer, not public yet), scoop, local installers, and a
+Not verified: driver installation with SDI packs or with W11DI ([driver installer](https://github.com/Erlbon/W11DI)), scoop, local installers, and a
 complete install with pinget.
 
 The list of known gaps is in [docs/troubleshooting.md](docs/troubleshooting.md).
@@ -149,7 +149,7 @@ Try the wizard safely, with nothing changed: `powershell -STA -File Deploy\Start
 - [docs/build-the-stick.md](docs/build-the-stick.md): Rufus, `Build-Usb.ps1`, our own stick, extras, by hand.
 - [docs/how-it-runs.md](docs/how-it-runs.md): the timeline, and running again without questions (Export script, default folder).
 - [docs/rules.md](docs/rules.md): the rules the deploy follows, and the names it uses on your PC.
-- [docs/drivers.md](docs/drivers.md): collecting drivers, vendor packs, SDIO, W11DI (not public yet).
+- [docs/drivers.md](docs/drivers.md): collecting drivers, vendor packs, SDIO, W11DI.
 - [docs/tweaks.md](docs/tweaks.md): the Tweaks page, the patch window, the info panel, the PATH safety net.
 - [docs/software.md](docs/software.md): pinget on LTSC, programs at the first sign-in, profiles from App Transfer lists, saved
   installers, the modular catalog, SDI themes.
