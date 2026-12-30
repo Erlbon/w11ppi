@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  autounattend.xml for Windows 11 Enterprise LTSC 2024 (amd64), hardware install from a Rufus USB.
+
+  Disk selection is deliberately NOT here: Setup stops at "Where do you want to install Windows?"
+  so you choose and partition the disk yourself. Everything after that page is unattended.
+
+  ASSUMPTIONS (change to taste, or let Tools\Build-Usb.ps1 and Tools\usb-settings.json do it): English (US) UI, US keyboard
+  and regional formats, UTC time zone, wired network with DHCP.
+
+  Without a product key Setup stops and asks for one, so the generic LTSC setup key below is in this file: it only picks the
+  edition and does not activate Windows (LTSC needs a volume or OEM licence). Run to the end in a Hyper-V VM, not on hardware.
+
+  TEMP ACCOUNT: deploy-tmp exists only to run the deploy app. It has NO password on purpose: a password here would be
+  public anyway (it is on the stick), and Windows lets an account with a blank password sign in only at the machine's own
+  screen, never over the network or Remote Desktop. The app removes autologon, and deletes the account on next boot.
+  The name must match "temp_account" in Deploy\config.json.
+-->
+<unattend xmlns="urn:schemas-microsoft-com:unattend">
+
+  <settings pass="windowsPE">
+    <component name="Microsoft-Windows-International-Core-WinPE" processorArchitecture="amd64"
+               publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS"
+               xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+      <SetupUILanguage>
+        <UILanguage>en-US</UILanguage>
+      </SetupUILanguage>
+      <InputLocale>0409:00000409</InputLocale>
+      <SystemLocale>en-US</SystemLocale>
+      <UILanguage>en-US</UILanguage>
+      <UserLocale>en-US</UserLocale>
+    </component>
+    <component name="Microsoft-Windows-Setup" processorArchitecture="amd64"
+               publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS"
+               xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+      <UserData>
+        <AcceptEula>true</AcceptEula>
+        <!-- Microsoft's published generic (KMS client setup) key for Windows 11 Enterprise LTSC 2024. It only
+             picks the edition so Setup stops asking; it does NOT activate Windows. Activate afterwards with your own key. -->
+        <ProductKey>
+          <Key>M7XTQ-FN8P6-TTKYV-9D4CC-J462D</Key>
+          <WillShowUI>OnError</WillShowUI>
+        </ProductKey>
+      </UserData>
+    </component>
+  </settings>
+
+  <settings pass="specialize">
+    <component name="Microsoft-Windows-Shell-Setup" processorArchitecture="amd64"
+               publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS"
+               xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+      <ComputerName>*</ComputerName>
+      <TimeZone>UTC</TimeZone>
+    </component>
+  </settings>
+
+  <settings pass="oobeSystem">
+    <component name="Microsoft-Windows-International-Core" processorArchitecture="amd64"
+               publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS"
+               xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+      <InputLocale>0409:00000409</InputLocale>
+      <SystemLocale>en-US</SystemLocale>
+      <UILanguage>en-US</UILanguage>
+      <UserLocale>en-US</UserLocale>
+    </component>
+    <component name="Microsoft-Windows-Shell-Setup" processorArchitecture="amd64"
+               publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS"
+               xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+      <OOBE>
+        <HideEULAPage>true</HideEULAPage>
+        <HideOEMRegistrationScreen>true</HideOEMRegistrationScreen>
+        <HideOnlineAccountScreens>true</HideOnlineAccountScreens>
+        <HideWirelessSetupInOOBE>true</HideWirelessSetupInOOBE>
+        <HideLocalAccountScreen>true</HideLocalAccountScreen>
+        <ProtectYourPC>3</ProtectYourPC>
+        <NetworkLocation>Home</NetworkLocation>
+      </OOBE>
+      <UserAccounts>
+        <LocalAccounts>
+          <LocalAccount wcm:action="add">
+            <Name>deploy-tmp</Name>
+            <Group>Administrators</Group>
+            <Password>
+              <Value></Value>
+              <PlainText>true</PlainText>
+            </Password>
+          </LocalAccount>
+        </LocalAccounts>
+      </UserAccounts>
+      <AutoLogon>
+        <Enabled>true</Enabled>
+        <LogonCount>10</LogonCount>
+        <Username>deploy-tmp</Username>
+        <Password>
+          <Value></Value>
+          <PlainText>true</PlainText>
+        </Password>
+      </AutoLogon>
+      <FirstLogonCommands>
+        <SynchronousCommand wcm:action="add">
+          <Order>1</Order>
+          <Description>If C:\Deploy was not copied by Setup ($OEM$), take it from a w11ppi stick: a drive with the marker file w11ppi-manifest.txt at its root and a Deploy folder (test VM, plain USB stick). A stale Deploy folder on a data drive is never taken</Description>
+          <CommandLine>cmd.exe /c if not exist C:\Deploy\Start-Wizard.ps1 for %d in (D E F G H I J K L M N O P) do if exist %d:\w11ppi-manifest.txt if exist %d:\Deploy\Start-Wizard.ps1 robocopy %d:\Deploy C:\Deploy /E /NFL /NDL /NJH /NJS</CommandLine>
+        </SynchronousCommand>
+        <SynchronousCommand wcm:action="add">
+          <Order>2</Order>
+          <Description>Open the deploy wizard (users, settings, software), then deploy. If C:\Deploy is still missing, say so in a window that stays open</Description>
+          <CommandLine>cmd.exe /c "if exist C:\Deploy\Start-Wizard.ps1 (powershell.exe -NoProfile -ExecutionPolicy Bypass -STA -File C:\Deploy\Start-Wizard.ps1) else (echo. &amp; echo W11PPI: the Deploy folder was not found. It should be on the USB stick, copied to C:\Deploy by Setup or by the first command of this list, which looks on drives D: to P: for a w11ppi stick: a drive with w11ppi-manifest.txt and \Deploy\Start-Wizard.ps1. &amp; echo Plug in the USB stick, or copy the Deploy folder to C:\Deploy, then run this in an administrator PowerShell: &amp; echo     powershell.exe -NoProfile -ExecutionPolicy Bypass -STA -File C:\Deploy\Start-Wizard.ps1 &amp; echo You are signed in as deploy-tmp by autologon, an administrator with no password: do not leave the PC like this. &amp; pause)"</CommandLine>
+        </SynchronousCommand>
+      </FirstLogonCommands>
+    </component>
+  </settings>
+
+</unattend>

@@ -1,0 +1,32 @@
+{
+  "title": "Security: checked, never changed",
+  "items": [
+    { "id": "check-memory-integrity", "goal": "security", "type": "security_state", "name": "memory_integrity", "value": "On", "check_only": true,
+      "desc": "Memory integrity is running",
+      "source": "https://learn.microsoft.com/en-us/windows/security/hardware-security/enable-virtualization-based-protection-of-code-integrity" },
+    { "id": "check-driver-blocklist", "goal": "security", "type": "security_state", "name": "driver_blocklist", "value": "On", "check_only": true,
+      "desc": "Microsoft's list of vulnerable drivers is on",
+      "source": "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/microsoft-recommended-driver-block-rules" },
+    { "id": "check-tamper-protection", "goal": "security", "type": "security_state", "name": "tamper_protection", "value": "On", "check_only": true,
+      "desc": "Defender tamper protection is on",
+      "source": "https://learn.microsoft.com/en-us/defender-endpoint/tamper-protection-overview" },
+    { "id": "check-smb-signing", "goal": "security", "type": "security_state", "name": "smb_signing", "value": "On", "check_only": true,
+      "desc": "File sharing requires signed traffic",
+      "source": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing" },
+    { "id": "check-smb1", "goal": "security", "type": "security_state", "name": "smb1", "value": "Off", "check_only": true,
+      "desc": "The old SMB1 file sharing is absent",
+      "source": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security-hardening" },
+    { "id": "check-firewall", "goal": "security", "type": "security_state", "name": "firewall", "value": "On", "check_only": true,
+      "desc": "Windows Firewall is on for every network kind",
+      "source": "https://github.com/scipag/HardeningKitty" },
+    { "id": "check-bitlocker", "goal": "security", "type": "security_state", "name": "bitlocker", "value": "On", "check_only": true,
+      "desc": "BitLocker protects the system drive (switch it on yourself and keep the recovery key)",
+      "source": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/" },
+    { "id": "check-rdp-nla", "goal": "security", "type": "security_state", "name": "rdp_nla", "value": "On", "check_only": true,
+      "desc": "Remote Desktop asks who you are before it opens a session",
+      "source": "https://github.com/scipag/HardeningKitty" },
+    { "id": "check-guest", "goal": "security", "type": "security_state", "name": "guest_account", "value": "Off", "check_only": true,
+      "desc": "The Guest account is disabled",
+      "source": "https://github.com/scipag/HardeningKitty" }
+  ]
+}

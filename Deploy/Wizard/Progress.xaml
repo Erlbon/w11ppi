@@ -1,0 +1,63 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:w="clr-namespace:W11ppiUi;assembly=W11ppiUi"
+        Title="W11 Post-installer: setting up this computer" Width="900" Height="600" MinWidth="760" MinHeight="480"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
+        FontFamily="Calibri, Segoe UI" FontSize="14" UseLayoutRounding="True" SnapsToDevicePixels="True">
+  <!-- the wizard's frame (Wizard.xaml): header band with the 2/2 logo, the ten stages as one step bar, the log card filling
+       the space, the problems line and the closing note in the bottom bar. Colours and styles: Theme.xaml, merged in by Show-Progress.ps1 -->
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <!-- step 2 of 2: the 2/2 logo (the wizard is step 1 and carries the 1/2 logo) -->
+    <Border Grid.Row="0" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1" Padding="20,12">
+      <StackPanel Orientation="Horizontal">
+        <Image x:Name="imgLogo" Width="64" Height="64" Margin="0,0,16,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock x:Name="lblTitle" Text="Setting up this computer" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource TextBrush}"/>
+          <TextBlock x:Name="lblHeading" Margin="0,3,0,0" Foreground="{DynamicResource MutedBrush}"/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <Border Grid.Row="1" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1" Padding="16,10">
+      <WrapPanel x:Name="pnlStages" Orientation="Horizontal"/>
+    </Border>
+
+    <Grid Grid.Row="2" Margin="16,16,16,16">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+      </Grid.RowDefinitions>
+      <StackPanel Grid.Row="0">
+        <TextBlock x:Name="lblStep" TextWrapping="Wrap" Foreground="{DynamicResource TextBrush}" Margin="0,0,0,8"/>
+        <ProgressBar x:Name="bar" Height="6" Minimum="0" Maximum="100" Foreground="{DynamicResource AccentBrush}" Background="{DynamicResource LineBrush}" BorderThickness="0" Margin="0,0,0,16"/>
+      </StackPanel>
+      <Border Grid.Row="1" Style="{DynamicResource Card}" Margin="0" Padding="16,12">
+        <DockPanel>
+          <TextBlock Text="Log" Style="{DynamicResource H}" DockPanel.Dock="Top"/>
+          <TextBlock x:Name="lblLog" FontFamily="Consolas" FontSize="12" LineHeight="19" Foreground="{DynamicResource MutedBrush}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" VerticalAlignment="Top"/>
+        </DockPanel>
+      </Border>
+    </Grid>
+
+    <Border Grid.Row="3" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Padding="16,10">
+      <StackPanel>
+        <DockPanel x:Name="pnlProblems" Margin="0,0,0,6" Visibility="Collapsed">
+          <Path Style="{DynamicResource Icon}" w:Icons.Name="bad" Stroke="{DynamicResource DangerBrush}" Margin="0,1,8,0" DockPanel.Dock="Left"/>
+          <TextBlock x:Name="lblProblems" TextWrapping="Wrap" Foreground="{DynamicResource DangerBrush}"/>
+        </DockPanel>
+        <DockPanel>
+          <Path Style="{DynamicResource Icon}" w:Icons.Name="info" Stroke="{DynamicResource MutedBrush}" Margin="0,1,8,0" DockPanel.Dock="Left"/>
+          <TextBlock x:Name="lblNote" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
+                     Text="Closing this window does not stop the install. The full log is in the work folder of the Deploy folder."/>
+        </DockPanel>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

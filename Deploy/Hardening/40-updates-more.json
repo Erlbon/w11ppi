@@ -1,0 +1,9 @@
+{
+  "title": "Windows Update: less surprise",
+  "items": [
+    { "id": "wu-no-driver-swaps", "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate", "name": "ExcludeWUDriversInQualityUpdate", "value": 1,
+      "desc": "Windows Update never replaces your graphics or network driver (update drivers yourself, for instance with the driver installer)" },
+    { "id": "delivery-optimization-off", "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization", "name": "DODownloadMode", "value": 0,
+      "desc": "Do not upload updates to other computers over your connection" }
+  ]
+}

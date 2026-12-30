@@ -1,0 +1,61 @@
+<ScrollViewer xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              VerticalScrollBarVisibility="Auto">
+  <StackPanel>
+    <Border Style="{DynamicResource Card}">
+      <StackPanel>
+        <TextBlock Text="This computer" Style="{DynamicResource H}"/>
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Text="Computer name" Width="140" VerticalAlignment="Center"/>
+          <TextBox x:Name="txtName" Width="220"/>
+          <TextBlock Text="* lets Windows choose a name" Style="{DynamicResource Muted}" VerticalAlignment="Center"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+          <TextBlock Text="Time zone" Width="140" VerticalAlignment="Center"/>
+          <ComboBox x:Name="cmbZone" Width="480"/>
+          <Button x:Name="btnZone" Content="Detect from my IP" MinWidth="140"/>
+        </StackPanel>
+        <TextBlock x:Name="lblZoneNote" Style="{DynamicResource Muted}" Margin="140,0,0,6"
+                   Text="Detect asks ipapi.co where your internet address is, so it sends them your public IP."/>
+        <CheckBox x:Name="chkSleep" Content="Never sleep or hibernate, no screensaver"/>
+        <CheckBox x:Name="chkChocoBackup" Content="If pinget cannot install a program, try Chocolatey (installed only when needed; never for Python)" Margin="0,6,0,0"/>
+        <CheckBox x:Name="chkNoReboot" Content="Never restart by itself: this setup will not restart the computer, and (on the Tweaks page) neither will Windows Update. You restart when it suits you." Margin="0,6,0,0"/>
+      </StackPanel>
+    </Border>
+
+    <Border Style="{DynamicResource Card}">
+      <StackPanel>
+        <TextBlock Text="Patch window" Style="{DynamicResource H}"/>
+        <CheckBox x:Name="chkPatch" Content="Install Windows updates in a fixed window (nothing else installs updates or restarts the machine)"/>
+        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+          <TextBlock Text="When" Width="140" VerticalAlignment="Center"/>
+          <ComboBox x:Name="cmbPatchWeek" Width="130"/>
+          <ComboBox x:Name="cmbPatchDay" Width="140" Margin="8,0,0,0"/>
+          <TextBlock Text="at" VerticalAlignment="Center" Margin="12,0,6,0"/>
+          <TextBox x:Name="txtPatchTime" Width="70"/>
+          <TextBlock Text="24-hour clock, for example 03:00" Style="{DynamicResource Muted}" VerticalAlignment="Center"/>
+        </StackPanel>
+        <TextBlock Style="{DynamicResource Muted}" Margin="0,4,0,0" TextWrapping="Wrap"
+                   Text="After installing, the computer restarts inside the window (two minutes warning, 'shutdown /a' cancels), unless 'Never restart by itself' above is ticked: then it only installs and the wallpaper panel shows 'Restart pending'. A window missed because the machine was off runs at the next start."/>
+      </StackPanel>
+    </Border>
+
+    <Border Style="{DynamicResource Card}">
+      <StackPanel>
+        <TextBlock Text="Remote Desktop" Style="{DynamicResource H}"/>
+        <CheckBox x:Name="chkRdp" Content="Remote Desktop on"/>
+        <CheckBox x:Name="chkNla" Content="Require network level authentication (NLA)"/>
+        <CheckBox x:Name="chkTime" Content="Sessions never time out (no idle or disconnect limit)"/>
+        <CheckBox x:Name="chkGuard" Content="Access guard repairs by itself: at start-up and every 15 minutes, put back what keeps me out (service, firewall rule, my accounts). Unticked, it only reports what is off." Margin="0,8,0,4"/>
+        <TextBlock Text="Who may connect?" Margin="0,10,0,2" FontWeight="Bold"/>
+        <CheckBox x:Name="chkFromLan" Content="Computers on my home network"/>
+        <CheckBox x:Name="chkFromTs" Content="My devices on Tailscale (private VPN)"/>
+        <CheckBox x:Name="chkFromAny" Content="Anyone, including the internet (not recommended)"/>
+        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+          <TextBlock Text="Other addresses" Width="140" VerticalAlignment="Center"/>
+          <TextBox x:Name="txtFrom" Width="320"/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</ScrollViewer>

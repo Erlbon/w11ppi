@@ -1,0 +1,12 @@
+#!/bin/sh
+# The whole check suite must pass before anything is pushed. It takes about a minute and changes nothing on this machine.
+# The exit code of check.ps1 is used directly (never pipe it through tail: that hides a failure).
+root="$(git rev-parse --show-toplevel)"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$root/tests/check.ps1" > "${TMPDIR:-/tmp}/w11ppi-prepush.txt" 2>&1
+code=$?
+if [ $code -ne 0 ]; then
+  echo "pre-push: tests/check.ps1 failed (exit $code); last lines:" >&2
+  tail -n 15 "${TMPDIR:-/tmp}/w11ppi-prepush.txt" >&2
+  exit 1
+fi
+exit 0

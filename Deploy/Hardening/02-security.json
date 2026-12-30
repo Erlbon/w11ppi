@@ -1,0 +1,29 @@
+{
+  "title": "Security",
+  "items": [
+    { "id": "defender-pua", "goal": "security", "type": "defender_preference", "name": "PUAProtection", "value": "Enabled",
+      "desc": "Defender blocks potentially unwanted programs (some bundled installers and utilities are caught)",
+      "source": "https://learn.microsoft.com/en-us/powershell/module/defender/set-mppreference" },
+    { "id": "defender-network-protection", "goal": "security", "type": "defender_preference", "name": "EnableNetworkProtection", "value": "Enabled",
+      "desc": "Defender blocks connections to known malicious addresses (a wrongly listed site is blocked too)",
+      "source": "https://learn.microsoft.com/en-us/powershell/module/defender/set-mppreference" },
+    { "id": "asr-vulnerable-drivers", "goal": "security", "type": "asr_rule", "rule": "56a863a9-875e-4185-98a7-b882c64b5ce5", "value": "Enabled",
+      "desc": "Block programs from installing signed drivers that are known to be exploitable",
+      "source": "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference" },
+    { "id": "asr-wmi-persistence", "goal": "security", "type": "asr_rule", "rule": "e6db77e5-3df2-4cf1-b95a-636979351e5b", "value": "Enabled",
+      "desc": "Block malware from hiding its restart in a WMI event subscription",
+      "source": "https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference" },
+    { "id": "lsa-protection", "goal": "security", "type": "registry", "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Lsa", "name": "RunAsPPL", "value": 2, "regtype": "DWord",
+      "desc": "Run the sign-in process (LSASS) protected, so other programs cannot read passwords out of it, after the next restart (unsigned sign-in plug-ins and some smart card software stop loading)",
+      "source": "https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection" },
+    { "id": "autorun-off-drives", "goal": "security", "type": "registry", "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer", "name": "NoDriveTypeAutoRun", "value": 255, "regtype": "DWord",
+      "desc": "No AutoPlay when a drive or disc is connected",
+      "source": "https://github.com/scipag/HardeningKitty" },
+    { "id": "autorun-off-commands", "goal": "security", "type": "registry", "path": "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer", "name": "NoAutorun", "value": 1, "regtype": "DWord",
+      "desc": "Never run commands from an autorun.inf",
+      "source": "https://github.com/scipag/HardeningKitty" },
+    { "id": "remote-assistance-off", "goal": "security", "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "fAllowToGetHelp", "value": 0, "regtype": "DWord",
+      "desc": "Remote Assistance off (nobody can be invited to take over the screen; Remote Desktop is not affected)",
+      "source": "https://github.com/scipag/HardeningKitty" }
+  ]
+}

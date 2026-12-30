@@ -1,0 +1,16 @@
+{
+  "category": "media_tools",
+  "title": "Media tools",
+  "packages": [
+    {"manager":"pinget","id":"aimp","license":"freeware","open_alternative":"vlc","genre":"Audio and video","name":"AIMP","desc":"Audio player (off by default: the vendor's download link of the Chocolatey and winget package answers 404, VM run 2026-10-23)","enabled":false,"sources":{"pinget":"AIMP.AIMP","choco":"aimp"}},
+    {"manager":"pinget","id":"vlc","license":"GPL-2.0-or-later","genre":"Audio and video","tier":"core","name":"VLC","desc":"Plays almost any video or audio","sources":{"pinget":"VideoLAN.VLC","choco":"vlc"}},
+    {"manager":"pinget","id":"mp3tag","license":"freeware","open_alternative":"picard","genre":"Audio and video","tier":"optional","name":"Mp3tag","desc":"Audio tag editor","sources":{"pinget":"FlorianHeidenreich.Mp3tag","choco":"mp3tag"}},
+    {"manager":"pinget","id":"picard","license":"GPL-2.0","genre":"Audio and video","tier":"optional","name":"MusicBrainz Picard","desc":"Audio tagger that looks tracks up in MusicBrainz","sources":{"pinget":"MusicBrainz.Picard","choco":"picard"}},
+    {"manager":"pinget","id":"ffmpeg","license":"LGPL-2.1-or-later","license_note":"The Chocolatey build may include GPL parts","genre":"Audio and video","tier":"optional","name":"ffmpeg","desc":"Convert and process audio and video","sources":{"pinget":"Gyan.FFmpeg","choco":"ffmpeg","scoop":"ffmpeg"}},
+    {"manager":"pinget","id":"transgui","license":"GPL-2.0","genre":"Network and remote","tier":"optional","name":"Transmission Remote GUI","desc":"Control a Transmission torrent server","sources":{"pinget":"PeterDaveHello.TransmissionRemoteGUI","choco":"transgui"}},
+    {"manager":"pinget","id":"calibre","license":"GPL-3.0","genre":"Reading and documents","tier":"heavy","name":"Calibre","desc":"E-book library and converter","sources":{"pinget":"calibre.calibre","choco":"calibre"}},
+    {"manager":"pinget","id":"sigil","license":"GPL-3.0","genre":"Reading and documents","tier":"optional","name":"Sigil","desc":"EPUB editor","sources":{"pinget":"Sigil-Ebook.Sigil","choco":"sigil"}},
+    {"manager":"pinget","id":"exiftool","license":"Artistic-1.0-Perl","license_note":"Same terms as Perl itself: the Artistic License or the GPL, your pick","genre":"Images","tier":"optional","name":"ExifTool","desc":"Reads and writes the metadata of photos, audio and video (command line)","sources":{"pinget":"OliverBetz.ExifTool","choco":"exiftool"}},
+    {"manager":"pinget","id":"blender","license":"GPL-3.0-or-later","license_note":"Blender as a whole is GPL (its own COPYING); the build is GPL-3.0","genre":"Images","tier":"heavy","timeout_minutes":20,"name":"Blender","desc":"3D modelling, animation and rendering","sources":{"pinget":"BlenderFoundation.Blender","choco":"blender"}}
+  ]
+}

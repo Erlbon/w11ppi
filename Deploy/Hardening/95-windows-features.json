@@ -1,0 +1,7 @@
+{
+  "title": "Windows features",
+  "items": [
+    { "id": "wsl-on", "type": "windows_feature", "features": ["Microsoft-Windows-Subsystem-Linux", "VirtualMachinePlatform"], "value": "Enabled", "default": false,
+      "desc": "Windows Subsystem for Linux (WSL 2) switched on; it works after the restart at the end, then install a distribution with: wsl --install" }
+  ]
+}

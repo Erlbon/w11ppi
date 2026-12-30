@@ -1,0 +1,24 @@
+<ScrollViewer xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              xmlns:w="clr-namespace:W11ppiUi;assembly=W11ppiUi"
+              VerticalScrollBarVisibility="Auto">
+  <StackPanel>
+    <Border Style="{DynamicResource Card}">
+      <StackPanel>
+        <TextBlock Text="Tweaks" Style="{DynamicResource H}"/>
+        <TextBlock Style="{DynamicResource Muted}" Margin="0,0,0,6"
+                   Text="Security settings, and settings for an always-on machine: power management, restarts, updates, time, background load. Read each line and untick what you do not want. The old values are saved first, and Hardening.ps1 -Undo puts them back."/>
+        <DockPanel Margin="0,0,0,10">
+          <Path Style="{DynamicResource Icon}" w:Icons.Name="warn" Stroke="{DynamicResource WarnBrush}" Margin="0,1,8,0" DockPanel.Dock="Left"/>
+          <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource WarnBrush}"
+                     Text="Some of them lower security: no password on wake, the Remote Desktop clipboard and drives, and, if you tick them, SmartScreen off and a Defender exclusion."/>
+        </DockPanel>
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Text="Network adapter" Width="140" VerticalAlignment="Center"/>
+          <ComboBox x:Name="cmbAdapter" Width="360"/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+    <StackPanel x:Name="hardPanel"/>
+  </StackPanel>
+</ScrollViewer>

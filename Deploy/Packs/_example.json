@@ -1,0 +1,20 @@
+{
+  "category": "example",
+  "title": "Example (this file is ignored because its name starts with an underscore)",
+  "packages": [
+    { "manager": "pinget", "id": "git", "name": "Git", "desc": "A pinget package (winget's id) with Chocolatey as backup and a scoop alternative",
+      "genre": "Developer tools", "tier": "core", "license": "GPL-2.0",
+      "sources": { "pinget": "Git.Git", "choco": "git", "scoop": "git" } },
+    { "manager": "pinget", "id": "someapp", "name": "Some app", "desc": "Installed at the first user's first sign-in, for that user only",
+      "first_logon": true, "enabled": false, "sources": { "pinget": "Vendor.SomeApp" } },
+    { "manager": "command", "id": "sometool", "name": "Some tool", "desc": "A PowerShell line, run at the first user's first sign-in",
+      "first_logon": true, "enabled": false, "sources": { "command": "irm https://example.org/install.ps1 | iex" } },
+    { "manager": "choco",  "id": "somepackage", "name": "Some package", "desc": "Choco package parameters",
+      "params": "/InstallDir:D:\\Tools" },
+    { "manager": "choco",  "id": "dependent", "name": "Needs git first", "desc": "Installed after git; ticking it ticks git",
+      "depends_on": ["git"] },
+    { "manager": "local",  "id": "Installers\\Foo-Setup.exe", "name": "Foo", "desc": "A local installer with silent switches and an after-install step",
+      "args": "/S", "post": "setx FOO_HOME C:\\Foo /M" },
+    { "manager": "choco",  "id": "heavy", "name": "Heavy thing", "desc": "Listed, but unticked at the start", "enabled": false }
+  ]
+}

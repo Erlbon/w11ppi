@@ -1,0 +1,49 @@
+<ScrollViewer xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              VerticalScrollBarVisibility="Auto">
+  <StackPanel>
+    <Border Style="{DynamicResource Card}">
+      <StackPanel>
+        <TextBlock Text="Language, keyboard and time" Style="{DynamicResource H}"/>
+        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+          <TextBlock Text="Windows language" Width="150" VerticalAlignment="Center"/>
+          <ComboBox x:Name="cmbUiLang" Width="380"/>
+        </StackPanel>
+        <TextBlock Style="{DynamicResource Muted}" Margin="150,2,0,6" TextWrapping="Wrap"
+                   Text="Must be a language the Windows image contains. The LTSC ISO tested here has English (United States) only."/>
+        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+          <TextBlock Text="Regional formats" Width="150" VerticalAlignment="Center"/>
+          <ComboBox x:Name="cmbFormats" Width="380"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+          <TextBlock Text="Keyboard" Width="150" VerticalAlignment="Center"/>
+          <ComboBox x:Name="cmbKeyboard" Width="380"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+          <TextBlock Text="Time zone" Width="150" VerticalAlignment="Center"/>
+          <ComboBox x:Name="cmbZone" Width="520"/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+    <Border Style="{DynamicResource Card}">
+      <StackPanel>
+        <TextBlock Text="This computer" Style="{DynamicResource H}"/>
+        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+          <TextBlock Text="Computer name" Width="150" VerticalAlignment="Center"/>
+          <TextBox x:Name="txtName" Width="220"/>
+          <TextBlock Style="{DynamicResource Muted}" VerticalAlignment="Center" Text="* lets Windows choose a name; or 1-15 letters, digits, dashes"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+          <TextBlock Text="Product key" Width="150" VerticalAlignment="Center"/>
+          <TextBox x:Name="txtKey" Width="320"/>
+        </StackPanel>
+        <TextBlock Style="{DynamicResource Muted}" Margin="150,2,0,0" TextWrapping="Wrap"
+                   Text="The generic key for Enterprise LTSC 2024 only picks the edition; it does not activate Windows. Empty: Setup asks for a key."/>
+      </StackPanel>
+    </Border>
+    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+      <Button x:Name="btnSaveDefaults" Content="Save these as my defaults" MinWidth="190"/>
+      <TextBlock x:Name="lblSaved" Style="{DynamicResource Muted}" VerticalAlignment="Center"/>
+    </StackPanel>
+  </StackPanel>
+</ScrollViewer>

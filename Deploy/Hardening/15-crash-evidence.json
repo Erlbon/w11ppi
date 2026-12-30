@@ -1,0 +1,21 @@
+{
+  "title": "Crash evidence (dumps and event logs)",
+  "items": [
+    { "id": "dump-automatic", "type": "registry", "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\CrashControl", "name": "CrashDumpEnabled", "value": 7, "regtype": "DWord",
+      "desc": "After a blue screen, write an automatic memory dump (MEMORY.DMP: the kernel's memory, enough for driver and disk crashes)" },
+    { "id": "dump-always-keep", "type": "registry", "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\CrashControl", "name": "AlwaysKeepMemoryDump", "value": 1, "regtype": "DWord",
+      "desc": "Keep MEMORY.DMP even when the disk is low on space (Windows deletes it otherwise)" },
+    { "id": "dump-minidumps-50", "type": "registry", "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\CrashControl", "name": "MinidumpsCount", "value": 50, "regtype": "DWord",
+      "desc": "Keep the last 50 small crash dumps (C:\\Windows\\Minidump)" },
+    { "id": "dump-no-autoreboot", "type": "registry", "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\CrashControl", "name": "AutoReboot", "value": 0, "regtype": "DWord", "default": false,
+      "desc": "After a blue screen, stay on the blue screen instead of restarting (you see the error; a machine nobody watches stays down)" },
+    { "id": "log-system-128mb", "type": "event_log_size", "log": "System", "value": 128,
+      "desc": "System event log 128 MB (weeks of history instead of days)" },
+    { "id": "log-application-128mb", "type": "event_log_size", "log": "Application", "value": 128,
+      "desc": "Application event log 128 MB" },
+    { "id": "log-storport-on", "type": "event_log_channel", "log": "Microsoft-Windows-Storage-Storport/Operational", "value": "Enabled",
+      "desc": "Switch on the storage driver's log (Storport): it records disk timeouts and resets" },
+    { "id": "log-kernel-pnp-on", "type": "event_log_channel", "log": "Microsoft-Windows-Kernel-PnP/Device Management", "value": "Enabled",
+      "desc": "Switch on the device log (Kernel-PnP): it records devices that appear and vanish" }
+  ]
+}

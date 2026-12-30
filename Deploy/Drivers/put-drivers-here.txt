@@ -1,0 +1,3 @@
+Drivers collected from a working computer go here, one sub-folder per computer (made by Tools\Export-Drivers.ps1, with a machine.json).
+The deploy installs them with pnputil before the network test; a folder is used only on the computer its machine.json names.
+They belong to their vendors and can be large, so they are not in git.

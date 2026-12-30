@@ -1,0 +1,62 @@
+<ScrollViewer xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              VerticalScrollBarVisibility="Auto">
+  <StackPanel>
+    <Border Style="{DynamicResource Card}">
+      <StackPanel>
+        <TextBlock Text="Drivers collected earlier" Style="{DynamicResource H}"/>
+        <CheckBox x:Name="chkLocalDrv" Content="Install the drivers in Deploy\Drivers that belong to this computer, first of all"/>
+        <TextBlock x:Name="lblLocalDrv" Style="{DynamicResource Muted}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+      </StackPanel>
+    </Border>
+    <Border Style="{DynamicResource Card}">
+      <StackPanel>
+        <TextBlock Text="W11DI (careful driver installer)" Style="{DynamicResource H}"/>
+        <CheckBox x:Name="chkW11di" Content="Install drivers with W11DI, without a window, before the network test"/>
+        <TextBlock Style="{DynamicResource Muted}" Margin="0,2,0,10" TextWrapping="Wrap"
+                   Text="Reads the same driver packs as Snappy Driver Installer, with its own rules: only exact matches made for Windows 10/11 are installed, and working USB, storage, chipset and other core drivers are never replaced. It backs up what it replaces; W11DI.exe -Undo takes a run back out."/>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+          <TextBlock Text="Install" Width="90" VerticalAlignment="Center"/>
+          <ComboBox x:Name="cmbW11diMode" Width="560"/>
+        </StackPanel>
+        <TextBlock x:Name="lblW11diFound" Margin="90,2,0,0" TextWrapping="Wrap"/>
+      </StackPanel>
+    </Border>
+    <Border Style="{DynamicResource Card}">
+      <StackPanel>
+        <TextBlock Text="Snappy Driver Installer" Style="{DynamicResource H}"/>
+        <CheckBox x:Name="chkSdi" Content="Run Snappy Driver Installer (SDI or SDIO) during the deploy"/>
+        <TextBlock Style="{DynamicResource Muted}" Margin="0,2,0,10"
+                   Text="Runs the local copy from the folder below (driver packs on the install media). Nothing is downloaded. The deploy waits until you close it (at most 60 minutes, then it closes it itself), then carries on. Running it first lets missing Wi-Fi and network drivers come up before the program downloads need the network."/>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+          <TextBlock Text="Run it" Width="90" VerticalAlignment="Center"/>
+          <ComboBox x:Name="cmbSdiWhen" Width="560"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+          <TextBlock Text="Network" Width="90" VerticalAlignment="Center"/>
+          <Button x:Name="btnNet" Content="Test the network now" MinWidth="170"/>
+          <TextBlock x:Name="lblNet" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="560"
+                     Text="The deploy tests this itself before the programs. Press to see the result now."/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Text="SDI folder" Width="90" VerticalAlignment="Center"/>
+          <TextBox x:Name="txtSdiFolder" Width="480"/>
+          <Button x:Name="btnSdi" Content="Browse for SDI..." MinWidth="140"/>
+        </StackPanel>
+        <TextBlock x:Name="lblSdiFound" Margin="90,2,0,8" TextWrapping="Wrap"/>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+          <TextBlock Text="SDI language" Width="90" VerticalAlignment="Center"/>
+          <TextBox x:Name="txtSdiLang" Width="220"/>
+          <TextBlock Style="{DynamicResource Muted}" VerticalAlignment="Center"
+                     Text="A file name from tools\SDI\langs, for example English or Norwegian. Empty keeps SDI's own setting."/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Text="SDI theme" Width="90" VerticalAlignment="Center"/>
+          <TextBox x:Name="txtSdiTheme" Width="220"/>
+          <TextBlock Style="{DynamicResource Muted}" VerticalAlignment="Center"
+                     Text="A theme name from tools\SDI\themes, for example Coax, or the name of a theme you put in Deploy\SDI-themes. Empty keeps SDI's own setting."/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</ScrollViewer>

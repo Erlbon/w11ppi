@@ -1,0 +1,15 @@
+{
+  "title": "No prompts or lock screens after a restart",
+  "items": [
+    { "id": "no-password-on-wake", "type": "powercfg", "subgroup": "fea3413e-7e05-4911-9a71-700331f1c294", "setting": "0e796bdb-100d-47d6-a2d5-f7d2daa51f51", "value": 0,
+      "desc": "No password prompt when the screen wakes up (the machine is behind your own front door, and RDP still asks)" },
+    { "id": "oobe-privacy-screen-off", "goal": "declutter", "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\OOBE", "name": "DisablePrivacyExperience", "value": 1,
+      "desc": "No 'choose your privacy settings' page at a new user's first sign-in" },
+    { "id": "consumer-features-off", "goal": "declutter", "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent", "name": "DisableWindowsConsumerFeatures", "value": 1,
+      "desc": "No suggested apps, 'finish setting up your device' nags or tips" },
+    { "id": "edge-first-run-off", "goal": "declutter", "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge", "name": "HideFirstRunExperience", "value": 1,
+      "desc": "No Edge welcome and sign-in prompts" },
+    { "id": "smartscreen-off", "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System", "name": "EnableSmartScreen", "value": 0, "default": false,
+      "desc": "No SmartScreen 'unrecognised app' blocks on tools you install on purpose (off unless ticked: it removes a real protection)" }
+  ]
+}

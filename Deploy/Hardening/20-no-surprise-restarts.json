@@ -1,0 +1,21 @@
+{
+  "title": "No surprise restarts (Windows Update)",
+  "items": [
+    { "id": "wu-no-restart-while-signed-in", "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU", "name": "NoAutoRebootWithLoggedOnUsers", "value": 1,
+      "desc": "Windows Update never restarts the machine while anyone is signed in, a disconnected Remote Desktop session included" },
+    { "id": "wu-no-scheduled-restart", "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU", "name": "AlwaysAutoRebootAtScheduledTime", "value": 0,
+      "desc": "No restart at a time Windows picks" },
+    { "id": "wu-policy-active", "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU", "name": "NoAutoUpdate", "value": 0,
+      "desc": "Keep Windows Update itself on, so the setting below can apply" },
+    { "id": "wu-install-on-request", "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU", "name": "AUOptions", "value": 3, "default": false,
+      "desc": "OFF BY DEFAULT: updates are downloaded but never installed on their own, so the machine gets no security patches unless you install them by hand (nobody sees the notification on a remote-only box)" },
+    { "id": "task-update-reboot", "type": "task_state", "taskpath": "\\Microsoft\\Windows\\UpdateOrchestrator\\", "taskname": "Reboot", "value": "Disabled",
+      "desc": "Switch off Windows' own 'Reboot' task" },
+    { "id": "task-update-reboot-ac", "type": "task_state", "taskpath": "\\Microsoft\\Windows\\UpdateOrchestrator\\", "taskname": "Reboot_AC", "value": "Disabled",
+      "desc": "Switch off Windows' 'Reboot_AC' task (restart on mains power)" },
+    { "id": "task-update-reboot-battery", "type": "task_state", "taskpath": "\\Microsoft\\Windows\\UpdateOrchestrator\\", "taskname": "Reboot_Battery", "value": "Disabled",
+      "desc": "Switch off Windows' 'Reboot_Battery' task" },
+    { "id": "task-update-schedule-reboot", "type": "task_state", "taskpath": "\\Microsoft\\Windows\\UpdateOrchestrator\\", "taskname": "Schedule Reboot", "value": "Disabled",
+      "desc": "Switch off Windows' 'Schedule Reboot' task" }
+  ]
+}

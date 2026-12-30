@@ -1,0 +1,42 @@
+<ScrollViewer xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              VerticalScrollBarVisibility="Auto">
+  <StackPanel>
+    <Border Style="{DynamicResource Card}">
+      <StackPanel>
+        <TextBlock Text="What goes on it" Style="{DynamicResource H}"/>
+        <CheckBox x:Name="chkDeploy" Content="The Deploy folder: wizard, engine, software catalog, hardening (always)" IsChecked="True" IsEnabled="False"/>
+        <TextBlock x:Name="lblDeploy" Style="{DynamicResource Muted}" Margin="22,0,0,8"/>
+        <CheckBox x:Name="chkPinget" Content="pinget, which installs the programs (otherwise the deploy downloads it)"/>
+        <TextBlock x:Name="lblPinget" Style="{DynamicResource Muted}" Margin="22,0,0,8" TextWrapping="Wrap"/>
+        <CheckBox x:Name="chkSetupDrv" Content="Network and storage drivers for Setup itself (loaded before it looks for a disk)"/>
+        <TextBlock x:Name="lblSetupDrv" Style="{DynamicResource Muted}" Margin="22,0,0,8" TextWrapping="Wrap"/>
+        <CheckBox x:Name="chkReadPc" Content="This PC's users and programs (App Transfer), read when the stick is built"/>
+        <TextBlock x:Name="lblReadPc" Style="{DynamicResource Muted}" Margin="22,0,0,0" TextWrapping="Wrap"/>
+      </StackPanel>
+    </Border>
+    <Border Style="{DynamicResource Card}">
+      <StackPanel>
+        <TextBlock Text="Collected drivers inside Deploy" Style="{DynamicResource H}"/>
+        <TextBlock x:Name="lblDrivers" Style="{DynamicResource Muted}" TextWrapping="Wrap"/>
+        <TextBlock Style="{DynamicResource Muted}" Margin="0,6,0,0" TextWrapping="Wrap"
+                   Text="These travel with Deploy and are installed on the machine they belong to, before the network test. Collect them with Tools\Export-Drivers.ps1 on a working computer."/>
+      </StackPanel>
+    </Border>
+    <Border Style="{DynamicResource Card}">
+      <StackPanel>
+        <TextBlock Text="After the install" Style="{DynamicResource H}"/>
+        <TextBlock Style="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,0,0,6"
+                   Text="Which saved script (made with Export script on the wizard's last page) starts by itself on the new machine, with a 30 second countdown first. It becomes the stick's Presets\default; nothing else stays there."/>
+        <ComboBox x:Name="cmbRunScript" Width="560" HorizontalAlignment="Left"/>
+        <TextBlock x:Name="lblRunScript" Style="{DynamicResource Muted}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+      </StackPanel>
+    </Border>
+    <Border Style="{DynamicResource Card}">
+      <StackPanel>
+        <TextBlock Text="Room" Style="{DynamicResource H}"/>
+        <TextBlock x:Name="lblRoom" Style="{DynamicResource Muted}" TextWrapping="Wrap"/>
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</ScrollViewer>

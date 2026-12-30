@@ -1,0 +1,38 @@
+{
+  "name": "Media / NAS",
+  "hardening_off": [],
+  "packages": [
+    "nanazip",
+    "tailscale",
+    "filezilla",
+    "winscp",
+    "putty",
+    "sysinternals",
+    "powertoys",
+    "gdu",
+    "chocolateygui",
+    "mc",
+    "nssm",
+    "filezilla.server",
+    "treesizefree",
+    "everything",
+    "cpu-z",
+    "speccy",
+    "microsoft-windows-terminal",
+    "firefox",
+    "notepad4",
+    "sumatrapdf",
+    "honeyview",
+    "vlc",
+    "aimp",
+    "mp3tag",
+    "ffmpeg",
+    "transgui",
+    "calibre",
+    "sigil",
+    "git",
+    "python",
+    "docker-desktop"
+  ]
+}
+

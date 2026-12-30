@@ -1,0 +1,113 @@
+{
+  "format": 1,
+  "from_pc": "EXAMPLE-PC",
+  "read_on": "2026-12-06",
+  "windows": "Windows 11 IoT Enterprise LTSC 2024 26200",
+  "managed_by": null,
+  "written_by": "w11ppi: an example App Transfer list for the example machine preset (and the tests)",
+  "packages": [
+    {
+      "manager": "choco",
+      "id": "everything",
+      "name": "Everything",
+      "publisher": "voidtools",
+      "was": "",
+      "user": null,
+      "match": "sure",
+      "ticked": true,
+      "sources": {}
+    },
+    {
+      "manager": "winget",
+      "id": "Mozilla.Firefox",
+      "name": "Firefox",
+      "publisher": "Mozilla",
+      "was": "",
+      "user": null,
+      "match": "sure",
+      "ticked": true,
+      "sources": {},
+      "note": "A Firefox account syncs bookmarks, passwords and add-ons back."
+    },
+    {
+      "manager": "winget",
+      "id": "Git.Git",
+      "name": "Git",
+      "publisher": "The Git Development Community",
+      "was": "",
+      "user": null,
+      "match": "sure",
+      "ticked": true,
+      "sources": {}
+    },
+    {
+      "manager": "winget",
+      "id": "SumatraPDF.SumatraPDF",
+      "name": "SumatraPDF",
+      "publisher": "Krzysztof Kowalczyk",
+      "was": "",
+      "user": null,
+      "match": "sure",
+      "ticked": true,
+      "sources": {}
+    },
+    {
+      "manager": "winget",
+      "id": "VideoLAN.VLC",
+      "name": "VLC",
+      "publisher": "VideoLAN",
+      "was": "",
+      "user": null,
+      "match": "sure",
+      "ticked": true,
+      "sources": {}
+    },
+    {
+      "manager": "choco",
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "publisher": "",
+      "was": "",
+      "user": null,
+      "match": "sure",
+      "ticked": true,
+      "sources": {},
+      "note": "Only in the Microsoft Store (9NKSQGP7F2NH), which pinget cannot use on LTSC."
+    },
+    {
+      "manager": "winget",
+      "id": "Microsoft.WindowsTerminal",
+      "name": "Windows Terminal",
+      "publisher": "",
+      "was": "",
+      "user": null,
+      "match": "sure",
+      "ticked": true,
+      "sources": {}
+    },
+    {
+      "manager": "winget",
+      "id": "Microsoft.WSL",
+      "name": "WSL",
+      "publisher": "",
+      "was": "",
+      "user": null,
+      "match": "sure",
+      "ticked": true,
+      "sources": {},
+      "note": "Windows Subsystem for Linux; its distributions are not in this list."
+    }
+  ],
+  "organisation": [],
+  "not_matched": [
+    {
+      "name": "Old scanner tool",
+      "publisher": "Example Vendor",
+      "was": "1.0",
+      "user": null,
+      "note": "By hand after the install."
+    }
+  ],
+  "not_moved": [],
+  "used_on": []
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Clock stays right",
+  "items": [
+    { "id": "time-service-auto", "type": "service_start", "service": "W32Time", "value": "Automatic",
+      "desc": "The Windows Time service starts by itself" },
+    { "id": "time-servers", "type": "registry", "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\W32Time\\Parameters", "name": "NtpServer", "value": "pool.ntp.org,0x9 time.cloudflare.com,0x9", "regtype": "String", "restart_service": "W32Time",
+      "desc": "Take the time from pool.ntp.org and Cloudflare instead of time.windows.com alone" },
+    { "id": "time-type-ntp", "type": "registry", "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\W32Time\\Parameters", "name": "Type", "value": "NTP", "regtype": "String", "restart_service": "W32Time",
+      "desc": "Use those servers (not a domain controller)" },
+    { "id": "time-poll-hourly", "type": "registry", "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\W32Time\\TimeProviders\\NtpClient", "name": "SpecialPollInterval", "value": 3600, "restart_service": "W32Time",
+      "desc": "Check the time every hour (the default is every 9 hours at best)" }
+  ]
+}

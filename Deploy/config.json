@@ -1,0 +1,75 @@
+{
+  "computer_name": "*",
+  "timezone": "",
+  "temp_account": "deploy-tmp",
+
+  "users": [
+    { "name": "owner", "admin": true, "password": "prompt", "service_account": false }
+  ],
+
+  "settings": {
+    "patch_window": { "enabled": true, "week": "third", "day": "SUN", "time": "03:00" },
+    "allow_deploy_reboots": true,
+    "never_sleep": true,
+    "disable_account_lockout": false,
+    "account_lockout_threshold": 10,
+    "password_never_expires": false,
+    "min_password_length": 1,
+    "rdp": {
+      "enabled": false,
+      "nla": true,
+      "unlimited_sessions_time": false,
+      "access_guard": "report",
+      "allowed_from": [ "LocalSubnet" ]
+    }
+  },
+
+  "desktop": {
+    "dark_mode": true,
+    "show_file_extensions": true,
+    "show_hidden_files": false,
+    "taskbar_left": false,
+    "classic_context_menu": true,
+    "hide_widgets": true,
+    "hide_task_view": true,
+    "taskbar_small_buttons": true,
+    "taskbar_never_combine": true,
+    "taskbar_apps_where_open": true,
+    "start_folders": [ "settings", "file_explorer", "network" ],
+    "wallpaper": "",
+    "wallpaper_style": "fill",
+    "rotator": {
+      "enabled": false,
+      "sources": { "chromecast": true, "art": true, "bing": false, "folder": false },
+      "folder": "Wallpapers",
+      "copy_folder": false,
+      "interval_hours": 6
+    }
+  },
+
+  "ensure_on_path": [
+    { "command": "python", "search": [ "C:\\Python3*", "C:\\Program Files\\Python3*" ], "extra_dirs": [ "Scripts" ] }
+  ],
+
+  "drivers": {
+    "local_drivers": true,
+    "w11di": {
+      "enabled": false,
+      "mode": "Default",
+      "folder": "C:\\Deploy\\W11DI",
+      "packs": "",
+      "wait_minutes": 30
+    },
+    "snappy_driver_installer": {
+      "enabled": false,
+      "run_when": "auto",
+      "theme": "",
+      "language": "English",
+      "folder": "C:\\Deploy\\SDI",
+      "extra_args": []
+    }
+  },
+
+  "software_tiers": [ "core" ],
+  "skip_categories": []
+}

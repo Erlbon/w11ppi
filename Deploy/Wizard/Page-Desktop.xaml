@@ -1,0 +1,87 @@
+<ScrollViewer xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              VerticalScrollBarVisibility="Auto">
+  <StackPanel>
+    <Border Style="{DynamicResource Card}">
+      <StackPanel>
+        <TextBlock Text="Appearance" Style="{DynamicResource H}"/>
+        <WrapPanel>
+          <CheckBox x:Name="chkDark" Content="Dark mode for Windows and apps" Width="330"/>
+          <CheckBox x:Name="chkExt" Content="Show file name extensions" Width="330"/>
+          <CheckBox x:Name="chkHidden" Content="Show hidden files" Width="330"/>
+          <CheckBox x:Name="chkClassic" Content="Classic right-click menu" Width="330"/>
+          <CheckBox x:Name="chkInfo" Content="Show computer info on the wallpaper (like BGInfo: name, IPs, Tailscale, uptime, disks)" Width="660"/>
+        </WrapPanel>
+        <TextBlock Style="{DynamicResource Muted}" Margin="0,6,0,0"
+                   Text="Applied to the Default profile, so every user created here gets it at first sign-in."/>
+      </StackPanel>
+    </Border>
+
+    <Border Style="{DynamicResource Card}">
+      <StackPanel>
+        <TextBlock Text="Taskbar" Style="{DynamicResource H}"/>
+        <WrapPanel>
+          <CheckBox x:Name="chkTbSmall" Content="Small taskbar buttons" Width="330"/>
+          <CheckBox x:Name="chkTbNever" Content="Never combine windows" Width="330"/>
+          <CheckBox x:Name="chkTbWhere" Content="Other screens: only the windows open there" Width="330"/>
+          <CheckBox x:Name="chkLeft" Content="Taskbar icons on the left" Width="330"/>
+          <CheckBox x:Name="chkWidgets" Content="Hide the Widgets button" Width="330"/>
+          <CheckBox x:Name="chkTaskV" Content="Hide the Task View button" Width="330"/>
+        </WrapPanel>
+        <TextBlock Style="{DynamicResource Muted}" Margin="0,6,0,0" TextWrapping="Wrap"
+                   Text="For every user at first sign-in; each can change them later in Settings &gt; Personalization &gt; Taskbar."/>
+      </StackPanel>
+    </Border>
+
+    <Border Style="{DynamicResource Card}">
+      <StackPanel>
+        <TextBlock Text="Start menu folders (next to the power button)" Style="{DynamicResource H}"/>
+        <WrapPanel>
+          <CheckBox x:Name="chkSfSettings" Content="Settings" Width="330"/>
+          <CheckBox x:Name="chkSfExplorer" Content="File Explorer" Width="330"/>
+          <CheckBox x:Name="chkSfNetwork" Content="Network" Width="330"/>
+          <CheckBox x:Name="chkSfDocuments" Content="Documents" Width="330"/>
+          <CheckBox x:Name="chkSfDownloads" Content="Downloads" Width="330"/>
+          <CheckBox x:Name="chkSfPictures" Content="Pictures" Width="330"/>
+          <CheckBox x:Name="chkSfMusic" Content="Music" Width="330"/>
+          <CheckBox x:Name="chkSfVideos" Content="Videos" Width="330"/>
+          <CheckBox x:Name="chkSfPersonal" Content="Personal folder" Width="330"/>
+        </WrapPanel>
+        <TextBlock Style="{DynamicResource Muted}" Margin="0,6,0,0" TextWrapping="Wrap"
+                   Text="Every user gets these at first sign-in, and can change them later in Settings &gt; Personalization &gt; Start &gt; Folders."/>
+      </StackPanel>
+    </Border>
+
+    <Border Style="{DynamicResource Card}">
+      <StackPanel>
+        <TextBlock Text="Fixed wallpaper" Style="{DynamicResource H}"/>
+        <StackPanel Orientation="Horizontal">
+          <TextBox x:Name="txtWall" Width="520"/>
+          <Button x:Name="btnWall" Content="Browse..."/>
+          <ComboBox x:Name="cmbStyle" Width="110"/>
+        </StackPanel>
+        <TextBlock Style="{DynamicResource Muted}" Text="An image file, or a file name from Deploy\Wallpapers. Leave empty to keep Windows' own."/>
+      </StackPanel>
+    </Border>
+
+    <Border Style="{DynamicResource Card}">
+      <StackPanel>
+        <TextBlock Text="Wallpaper rotator" Style="{DynamicResource H}"/>
+        <CheckBox x:Name="chkRot" Content="Change the wallpaper by itself"/>
+        <CheckBox x:Name="chkRotCast" Content="Chromecast archive (the Google TV ambient photos; needs internet)" Margin="20,4,0,4"/>
+        <CheckBox x:Name="chkRotArt" Content="Public-domain paintings (Art Institute of Chicago; needs internet)" Margin="20,4,0,4"/>
+        <CheckBox x:Name="chkRotBing" Content="Bing daily image (needs internet)" Margin="20,4,0,4"/>
+        <CheckBox x:Name="chkRotFolder" Content="My own pictures from a folder (also the offline fallback)" Margin="20,4,0,4"/>
+        <StackPanel Orientation="Horizontal" Margin="20,0,0,0">
+          <TextBox x:Name="txtRotFolder" Width="460"/>
+          <Button x:Name="btnRotFolder" Content="Browse..."/>
+        </StackPanel>
+        <CheckBox x:Name="chkRotCopy" Content="Copy the folder to this machine (leave off for Deploy\Wallpapers, which Setup already copied)" Margin="20,4,0,4"/>
+        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+          <TextBlock Text="Change" VerticalAlignment="Center" Margin="0,0,10,0"/>
+          <ComboBox x:Name="cmbRotInt" Width="170"/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</ScrollViewer>

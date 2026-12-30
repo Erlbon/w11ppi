@@ -1,0 +1,8 @@
+# W11PPI's names that need a person to choose (docs/STYLE.md, Terms).
+extends: existence
+message: "'%s': see the terms in docs/STYLE.md. Write 'the stick' for the USB stick, and 'W11DI' or 'SDI' for a driver installer."
+level: warning
+nonword: true
+tokens:
+  - '\bthe USB(?:[.,;:)!]| (?:is|was|has|and|to|with|in|from|again)\b)'
+  - '\b(?i:the driver installer)\b'

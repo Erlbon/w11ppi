@@ -1,0 +1,23 @@
+{
+  "title": "Crash resistance (network card and power)",
+  "items": [
+    { "id": "nic-green-ethernet",  "type": "nic_property", "name": "Green Ethernet", "value": "Disabled",
+      "desc": "Green Ethernet off: the suspected cause of Realtek transmit hangs" },
+    { "id": "nic-wake-pattern",    "type": "nic_property", "name": "Wake on pattern match", "value": "Disabled",
+      "desc": "Wake on pattern match off: fewer network card power-state changes (Wake-on-LAN by magic packet stays)" },
+    { "id": "nic-allow-poweroff",  "type": "nic_power_mgmt", "value": "Disabled",
+      "desc": "Do not let Windows turn the network card off to save power (restarts the adapter once)" },
+    { "id": "sleep-never",         "type": "powercfg", "subgroup": "SUB_SLEEP", "setting": "STANDBYIDLE", "value": 0,
+      "desc": "Never sleep (on mains power)" },
+    { "id": "hibernate-never",     "type": "powercfg", "subgroup": "SUB_SLEEP", "setting": "HIBERNATEIDLE", "value": 0,
+      "desc": "Never hibernate (on mains power)" },
+    { "id": "disk-never-off",      "type": "powercfg", "subgroup": "SUB_DISK", "setting": "DISKIDLE", "value": 0,
+      "desc": "Never spin down or power off the disks" },
+    { "id": "pcie-aspm-off",       "type": "powercfg", "subgroup": "501a4d13-42af-4429-9fd1-a8218c268e20", "setting": "ee12f906-d277-404b-b6da-e5fa1a576df5", "value": 0,
+      "desc": "PCIe link state power management off (ASPM)" },
+    { "id": "usb-suspend-off",     "type": "powercfg", "subgroup": "2a737441-1930-4402-8d77-b2bebba308a3", "setting": "48e6b7a6-50f5-4782-a5d4-53bb8f07e226", "value": 0,
+      "desc": "USB selective suspend off" },
+    { "id": "fast-startup-off",    "type": "registry", "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power", "name": "HiberbootEnabled", "value": 0, "regtype": "DWord",
+      "desc": "Fast Startup off, so a shutdown is a real shutdown" }
+  ]
+}

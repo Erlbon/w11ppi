@@ -1,0 +1,67 @@
+{
+  "name": "example",
+  "description": "An example machine preset: a Norwegian locale, two administrator accounts, Remote Desktop from the home network and Tailscale, Windows 11 IoT Enterprise LTSC, the programs of the profile 'Example PC', the crash evidence, pagefile, System Restore and WSL tweaks, and the W11DI driver installer instead of SDI. Copy it to a file of your own in this folder (Machines\\*.json other than this one stay out of git) and pick it with  Tools\\Build-Usb.ps1 -Machine <name>  or  Deploy\\Start-Wizard.ps1 -Machine <name>. The tests use this one.",
+  "usb": {
+    "system_locale": "nb-NO",
+    "user_locale": "nb-NO",
+    "keyboard": "0414:00000414",
+    "time_zone": "W. Europe Standard Time",
+    "product_key": "KBN8V-HFGQ4-MGXVD-347P6-PDQGT"
+  },
+  "config": {
+    "timezone": "W. Europe Standard Time",
+    "default_profile": "Example PC",
+    "users": [
+      {
+        "name": "Owner",
+        "admin": true,
+        "password": "prompt",
+        "service_account": false
+      },
+      {
+        "name": "owner-backend",
+        "admin": true,
+        "password": "prompt",
+        "service_account": true
+      }
+    ],
+    "settings": {
+      "allow_deploy_reboots": false,
+      "password_never_expires": true,
+      "first_logon_user": "Owner",
+      "record_tick_extras": true,
+      "record_tick_guesses": false,
+      "rdp": {
+        "enabled": true,
+        "unlimited_sessions_time": true,
+        "access_guard": "repair",
+        "make_network_private": true,
+        "allowed_from": [
+          "LocalSubnet",
+          "100.64.0.0/10"
+        ]
+      }
+    },
+    "hardening": {
+      "on": [
+        "dump-no-autoreboot",
+        "pagefile-fixed-16gb",
+        "system-restore-5pct",
+        "wsl-on"
+      ]
+    },
+    "desktop": {
+      "rotator": {
+        "enabled": true
+      }
+    },
+    "drivers": {
+      "w11di": {
+        "enabled": true
+      },
+      "snappy_driver_installer": {
+        "enabled": false
+      }
+    }
+  }
+}

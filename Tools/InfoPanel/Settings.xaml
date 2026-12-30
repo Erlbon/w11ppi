@@ -1,0 +1,78 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="W11PPI: info panel settings" Width="640" Height="760" MinWidth="560" MinHeight="520"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource BgBrush}" Foreground="{DynamicResource TextBrush}"
+        FontFamily="Calibri, Segoe UI" FontSize="14" UseLayoutRounding="True" SnapsToDevicePixels="True">
+  <!-- Colours and control styles come from Deploy\Wizard\Theme.xaml, merged in by InfoPanel-Settings.ps1 -->
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="16,16,16,4">
+        <Border Style="{DynamicResource Card}">
+          <StackPanel>
+            <TextBlock Text="Look" Style="{DynamicResource H}"/>
+            <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+              <TextBlock Text="Theme" Width="130" VerticalAlignment="Center"/>
+              <ComboBox x:Name="cmbTheme" Width="200"/>
+            </StackPanel>
+            <TextBlock Style="{DynamicResource Muted}" Margin="130,2,0,4" Text="A theme sets the fonts and colours below; change any of them after."/>
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+              <TextBlock Text="Corner" Width="130" VerticalAlignment="Center"/>
+              <ComboBox x:Name="cmbCorner" Width="200"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+              <TextBlock Text="Label font" Width="130" VerticalAlignment="Center"/>
+              <ComboBox x:Name="cmbFont" Width="240"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+              <TextBlock Text="Value and title font" Width="130" VerticalAlignment="Center"/>
+              <ComboBox x:Name="cmbValueFont" Width="240"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+              <TextBlock Text="Text size" Width="130" VerticalAlignment="Center"/>
+              <TextBox x:Name="txtSize" Width="60"/>
+              <TextBlock Style="{DynamicResource Muted}" VerticalAlignment="Center" Text="at 1080 lines; larger screens scale it up"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+              <TextBlock Text="Panel opacity" Width="130" VerticalAlignment="Center"/>
+              <TextBox x:Name="txtOpacity" Width="60"/>
+              <TextBlock Style="{DynamicResource Muted}" VerticalAlignment="Center" Text="percent (0 = no panel background, 100 = solid)"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+        <Border Style="{DynamicResource Card}">
+          <StackPanel>
+            <TextBlock Text="Colours" Style="{DynamicResource H}"/>
+            <Grid x:Name="gridColors"/>
+            <Button x:Name="btnReset" Content="Use the theme's fonts and colours" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+          </StackPanel>
+        </Border>
+        <Border Style="{DynamicResource Card}">
+          <StackPanel>
+            <TextBlock Text="Rows to show" Style="{DynamicResource H}"/>
+            <WrapPanel x:Name="pnlRows"/>
+            <TextBlock Style="{DynamicResource Muted}" Margin="0,4,0,0" Text="Rows only appear when there is something to show (Tailscale, access guard, patch window and health need those installed)."/>
+          </StackPanel>
+        </Border>
+        <Border Style="{DynamicResource Card}">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="Refresh every" Width="130" VerticalAlignment="Center"/>
+            <TextBox x:Name="txtRefresh" Width="60"/>
+            <TextBlock Style="{DynamicResource Muted}" VerticalAlignment="Center" Text="minutes (and at every sign-in)"/>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+    <Border Grid.Row="1" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Padding="16,10">
+      <DockPanel LastChildFill="True">
+        <Button x:Name="btnClose" Content="Close" DockPanel.Dock="Left"/>
+        <Button x:Name="btnTheme" Style="{DynamicResource LinkButton}" DockPanel.Dock="Left" Margin="8,0,0,0"/>
+        <Button x:Name="btnApply" Content="Apply" Style="{DynamicResource Primary}" DockPanel.Dock="Right"/>
+        <TextBlock x:Name="lblMode" Style="{DynamicResource Muted}" VerticalAlignment="Center" Margin="12,0,12,0"/>
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>

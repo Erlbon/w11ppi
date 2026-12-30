@@ -1,0 +1,19 @@
+{
+  "title": "Notice problems and recover by itself",
+  "items": [
+    { "id": "watch-events", "type": "maintenance_task", "taskname": "W11PPI-EventWatch", "job": "EventWatch", "schedule": "startup", "value": "Installed",
+      "desc": "At every start-up: check why the last restart happened (power loss, blue screen, disk errors); the wallpaper panel shows it" },
+    { "id": "watch-disks", "type": "maintenance_task", "taskname": "W11PPI-DiskHealth", "job": "DiskHealth", "schedule": "daily", "value": "Installed",
+      "desc": "Every night: check drive health, wear and temperature; the wallpaper panel turns red when one is failing" },
+    { "id": "recover-tailscale", "type": "service_recovery", "service": "Tailscale", "value": "Restart",
+      "desc": "Tailscale restarts itself if it stops" },
+    { "id": "recover-rdp", "type": "service_recovery", "service": "TermService", "value": "Restart",
+      "desc": "Remote Desktop restarts itself if it stops" },
+    { "id": "recover-ssh", "type": "service_recovery", "service": "sshd", "value": "Restart",
+      "desc": "The SSH server restarts itself if it stops (only if you installed one)" },
+    { "id": "recover-docker", "type": "service_recovery", "service": "com.docker.service", "value": "Restart",
+      "desc": "Docker's service restarts itself if it stops (only if Docker Desktop is installed)" },
+    { "id": "recover-time", "type": "service_recovery", "service": "W32Time", "value": "Restart",
+      "desc": "The Windows Time service restarts itself if it stops" }
+  ]
+}

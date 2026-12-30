@@ -1,0 +1,23 @@
+{
+  "title": "Security: may break something (off unless ticked)",
+  "items": [
+    { "id": "llmnr-off", "goal": "security", "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient", "name": "EnableMulticast", "value": 0, "regtype": "DWord", "default": false,
+      "desc": "LLMNR name lookup off (finding another PC or a NAS by its short name can stop working)",
+      "source": "https://github.com/scipag/HardeningKitty" },
+    { "id": "smb-min-3", "goal": "security", "type": "smb_server", "name": "Smb2DialectMin", "value": 768, "default": false,
+      "desc": "Shared folders accept SMB 3.0 or newer only (old TVs and media players stop connecting)",
+      "source": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/manage-smb-dialects" },
+    { "id": "rdp-always-ask-password", "goal": "security", "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "fPromptForPassword", "value": 1, "regtype": "DWord", "default": false,
+      "desc": "Remote Desktop always asks for the password (a saved password is not used)",
+      "source": "https://github.com/scipag/HardeningKitty" },
+    { "id": "powershell-script-log", "goal": "security", "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\PowerShell\\ScriptBlockLogging", "name": "EnableScriptBlockLogging", "value": 1, "regtype": "DWord", "default": false,
+      "desc": "Write every PowerShell script that runs to the event log (a password typed in a script ends up there)",
+      "source": "https://github.com/scipag/HardeningKitty" },
+    { "id": "netbios-broadcast-off", "goal": "security", "type": "registry", "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\NetBT\\Parameters", "name": "NodeType", "value": 2, "regtype": "DWord", "default": false,
+      "desc": "No NetBIOS name lookup by broadcast, after the next restart (very old devices are no longer found by name)",
+      "source": "https://github.com/scipag/HardeningKitty" },
+    { "id": "rdp-high-encryption", "goal": "security", "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "MinEncryptionLevel", "value": 3, "regtype": "DWord", "default": false,
+      "desc": "Remote Desktop requires 128-bit encryption (very old clients cannot connect)",
+      "source": "https://github.com/scipag/HardeningKitty" }
+  ]
+}

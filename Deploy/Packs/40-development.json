@@ -1,0 +1,21 @@
+{
+  "category": "development",
+  "title": "Development",
+  "packages": [
+    {"manager":"pinget","id":"git","license":"GPL-2.0","genre":"Developer tools","tier":"core","name":"Git","desc":"Version control","sources":{"pinget":"Git.Git","choco":"git","scoop":"git"}},
+    {"manager":"pinget","id":"docker-desktop","license":"proprietary","open_alternative":"podman-desktop","license_note":"Needs a paid licence in larger companies","genre":"Developer tools","timeout_minutes":25,"name":"Docker Desktop","desc":"Containers with a GUI (needs WSL2; a paid licence for larger companies)","enabled":false,"sources":{"pinget":"Docker.DockerDesktop","choco":"docker-desktop"}},
+    {"manager":"pinget","id":"python","license":"PSF-2.0","genre":"Developer tools","tier":"core","name":"Python","desc":"Python runtime and pip","sources":{"pinget":"Python.Python.3.15","scoop":"python"}},
+    {"manager":"choco","id":"visualstudio2026buildtools","license":"proprietary","open_alternative":"llvm","genre":"Developer tools","tier":"heavy","timeout_minutes":40,"name":"VS Build Tools","desc":"Visual Studio Build Tools (no C++ yet)"},
+    {"manager":"choco","id":"visualstudio2026-workload-vctools","license":"proprietary","open_alternative":"llvm","genre":"Developer tools","tier":"heavy","timeout_minutes":60,"name":"C++ workload","desc":"Adds the C++ compiler to the Build Tools","depends_on":["visualstudio2026buildtools"]},
+    {"manager":"pinget","id":"heidisql","license":"GPL-2.0","genre":"Developer tools","tier":"optional","name":"HeidiSQL","desc":"Database client (Postgres, MySQL, more)","sources":{"pinget":"HeidiSQL.HeidiSQL","choco":"heidisql"}},
+    {"manager":"pinget","id":"docker-cli","license":"Apache-2.0","genre":"Developer tools","tier":"optional","name":"Docker CLI","desc":"docker command, no Docker Desktop","sources":{"pinget":"Docker.DockerCLI","choco":"docker-cli"}},
+    {"manager":"pinget","id":"docker-compose","license":"Apache-2.0","genre":"Developer tools","tier":"optional","name":"Docker Compose","desc":"Runs multi-container setups","depends_on":["docker-cli"],"sources":{"pinget":"Docker.DockerCompose","choco":"docker-compose"}},
+    {"manager":"pinget","id":"podman-desktop","license":"Apache-2.0","genre":"Developer tools","tier":"optional","name":"Podman Desktop","desc":"Containers with a GUI, no Docker licence (needs WSL2)","sources":{"pinget":"RedHat.Podman-Desktop","choco":"podman-desktop"}},
+    {"manager":"pinget","id":"llvm","license":"Apache-2.0","license_note":"With the LLVM exception","genre":"Developer tools","tier":"optional","name":"LLVM and Clang","desc":"Open C and C++ compiler toolchain, an alternative to the VS Build Tools","sources":{"pinget":"LLVM.LLVM","choco":"llvm"}},
+    {"manager":"pinget","id":"gh","license":"MIT","genre":"Developer tools","tier":"core","name":"GitHub CLI","desc":"GitHub from the command line","sources":{"pinget":"GitHub.cli","choco":"gh"}},
+    {"manager":"pinget","id":"nodejs-lts","license":"MIT","genre":"Developer tools","tier":"optional","name":"Node.js LTS","desc":"JavaScript runtime and npm (long-term support line)","sources":{"pinget":"OpenJS.NodeJS.LTS","choco":"nodejs-lts"}},
+    {"manager":"pinget","id":"dotnet-10-sdk","license":"MIT","genre":"Developer tools","tier":"optional","timeout_minutes":15,"name":".NET 10 SDK","desc":"Builds .NET 10 programs (Roda, Ianitor)","sources":{"pinget":"Microsoft.DotNet.SDK.10","choco":"dotnet-10.0-sdk"}},
+    {"manager":"pinget","id":"unityhub","license":"proprietary","license_note":"Unity is closed; Godot, the open engine, is not in the catalog","open_alternative":"none","genre":"Developer tools","tier":"heavy","timeout_minutes":15,"name":"Unity Hub","desc":"Installs and manages Unity editors and projects","sources":{"pinget":"Unity.UnityHub","choco":"unity-hub"}},
+    {"manager":"pinget","id":"lmstudio","license":"freeware","license_note":"Free to use, closed source; no open app with its model browser is in the catalog","open_alternative":"none","genre":"AI","tier":"heavy","timeout_minutes":20,"name":"LM Studio","desc":"Runs language models on this PC","sources":{"pinget":"ElementLabs.LMStudio","choco":"lmstudio"}}
+  ]
+}

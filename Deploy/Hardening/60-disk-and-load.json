@@ -1,0 +1,15 @@
+{
+  "title": "Disk space and background load",
+  "items": [
+    { "id": "weekly-cleanup", "type": "maintenance_task", "taskname": "W11PPI-CleanCache", "job": "CleanCache", "schedule": "weekly", "value": "Installed",
+      "desc": "Every Sunday night: delete update downloads and temp files older than 7 days, and tidy the Windows component store" },
+    { "id": "defender-skip-docker", "type": "defender_exclusion", "paths": ["%ProgramData%\\DockerDesktop", "%ProgramData%\\Docker"], "value": "Excluded", "default": false,
+      "desc": "Off unless ticked: Defender does not scan Docker's data folders (edit the list in this file to add your media or backup drives)" },
+    { "id": "search-indexer-off", "type": "service_start", "service": "WSearch", "value": "Disabled",
+      "desc": "Turn off the Windows Search indexer, which can keep a disk busy for hours (Start-menu file search gets slower)" },
+    { "id": "pagefile-fixed-16gb", "type": "pagefile", "value": "16384", "default": false,
+      "desc": "A fixed 16 GB pagefile on the system drive (minimum = maximum): room for a crash dump, and it never grows to fill a small drive" },
+    { "id": "system-restore-5pct", "type": "system_restore", "value": "5%", "default": false,
+      "desc": "System Restore on for the system drive, its restore points capped at 5% of the drive (an undo for a bad driver)" }
+  ]
+}

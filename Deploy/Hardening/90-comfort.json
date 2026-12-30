@@ -1,0 +1,11 @@
+{
+  "title": "Comfort",
+  "items": [
+    { "id": "long-paths", "type": "registry", "path": "HKLM:\\SYSTEM\\CurrentControlSet\\Control\\FileSystem", "name": "LongPathsEnabled", "value": 1,
+      "desc": "File paths longer than 260 characters work (deep media and backup folders)" },
+    { "id": "rdp-clipboard", "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "fDisableClip", "value": 0,
+      "desc": "Copy and paste works between your PC and this one over Remote Desktop" },
+    { "id": "rdp-drives", "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services", "name": "fDisableCdm", "value": 0,
+      "desc": "Your PC's drives can be shared into the Remote Desktop session" }
+  ]
+}

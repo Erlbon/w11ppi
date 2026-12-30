@@ -1,0 +1,18 @@
+{
+  "name": "Example PC",
+  "description": "What an example PC had installed (an App Transfer list in Records), plus Roda, Dossier, Claude, the claude command and a few tools. The example machine preset picks it by default.",
+  "record": "Records\\EXAMPLE-PC-2026-12-06.json",
+  "add": [
+    "roda",
+    "dossier",
+    "claude",
+    "claude-code",
+    "crystaldiskinfo",
+    "windbg",
+    "blender"
+  ],
+  "skip": {
+    "Microsoft.WSL": "WSL is switched on as a setting (Tweaks: wsl-on); install a distribution afterwards with: wsl --install",
+    "whatsapp": "only in the Microsoft Store (no Chocolatey or winget package): install it from the Store"
+  }
+}

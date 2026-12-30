@@ -1,0 +1,4 @@
+Put wallpaper pictures (.jpg, .jpeg, .png, .bmp, subfolders are fine) in this folder.
+Windows Setup copies the whole Deploy folder to C:\Deploy, so they arrive on the machine by themselves.
+In the wizard's Desktop page, tick "My own pictures from a folder" under the wallpaper rotator.
+A single fixed wallpaper can also be a file name from this folder (Desktop page, "Wallpaper").

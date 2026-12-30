@@ -1,0 +1,15 @@
+{
+  "title": "Telemetry and extras off",
+  "items": [
+    { "id": "telemetry-min", "goal": "declutter", "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection", "name": "AllowTelemetry", "value": 0,
+      "desc": "Send Microsoft the least diagnostic data Windows allows (security level)" },
+    { "id": "copilot-off", "goal": "declutter", "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot", "name": "TurnOffWindowsCopilot", "value": 1,
+      "desc": "No Copilot" },
+    { "id": "recall-off", "goal": "declutter", "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI", "name": "DisableAIDataAnalysis", "value": 1,
+      "desc": "No Recall (screen snapshots for AI search)" },
+    { "id": "web-search-off", "goal": "declutter", "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer", "name": "DisableSearchBoxSuggestions", "value": 1,
+      "desc": "The Start menu search does not send what you type to Bing" },
+    { "id": "advertising-id-off", "goal": "declutter", "type": "registry", "path": "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\AdvertisingInfo", "name": "DisabledByGroupPolicy", "value": 1,
+      "desc": "No advertising ID" }
+  ]
+}

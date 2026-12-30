@@ -1,0 +1,61 @@
+# The shared Vale rules: "vale sync" gets them from Erlbon/.github (docs/STYLE.md)
+.vale/styles/Erlbon/
+
+# Run output and logs
+Deploy/work/
+*.log
+
+# The photos belong to their photographers: keep the folder to your own machines (Tools/Download-Wallpapers.ps1 fills it)
+Deploy/Wallpapers/*
+!Deploy/Wallpapers/put-pictures-here.txt
+
+# pinget.exe (Devolutions, MIT) for the stick: Tools/Download-Pinget.ps1 fetches it from the pin in Deploy/Common.ps1
+Deploy/Pinget/
+# WinDirStat.exe (GPL-3.0) for Read this PC's size page: Tools/Download-WinDirStat.ps1 fetches it from the pin in Deploy/Common.ps1
+Deploy/WinDirStat/
+# an old stick's winget files (no longer used: pinget replaced them, 6 Dec 2026)
+Deploy/Winget/
+
+# Third-party and large: the portable Snappy Driver Installer folder (exe, driver packs, indexes)
+Deploy/SDI/
+
+# W11DI, the careful driver installer (its own repo; Tools/Publish.ps1 there fills this folder: W11DI.exe, 7z.exe, 7z.dll)
+Deploy/W11DI/
+
+# Your own Snappy Driver Installer themes (Deploy/SDI-themes/<name>.txt and a folder <name>/ with its images): copied into SDI at the driver step, kept local
+Deploy/SDI-themes/
+
+# Installation media, test VM files, scratch
+*.iso
+*.vhdx
+*.esd
+*.wim
+w11ppi-vm/
+Scratch/
+__pycache__/
+
+# Collected drivers: vendor files, machine specific (Tools/Export-Drivers.ps1 fills it)
+Deploy/Drivers/*
+!Deploy/Drivers/put-drivers-here.txt
+
+# Exported run scripts may hold a plain-text initial password: never in git (a README keeps the folder)
+Deploy/Presets/*
+!Deploy/Presets/README.txt
+
+# installers saved by Tools/Save-Installers.ps1 (or supplied by you): big, and the authors' files
+Deploy/Installers/*
+!Deploy/Installers/README.txt
+
+# Your own machine presets and App Transfer records: they name your accounts, network and PCs, so
+# they stay on your machines. The example of each is shipped (and used by the tests).
+Deploy/Profiles/Machines/*
+!Deploy/Profiles/Machines/example.json
+Deploy/Profiles/Records/*
+!Deploy/Profiles/Records/EXAMPLE-PC-2026-12-06.json
+# (a profile of your own that points at one of your records: list it in .git/info/exclude)
+
+# Notes kept on this machine only (working notes between sessions)
+_private/
+
+# Boot menu fonts made from Calibri (a Microsoft font that may not be passed on): your own sticks only
+Tools/VentoyTheme/calibri-*.pf2
