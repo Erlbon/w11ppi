@@ -8,7 +8,7 @@ LTSC has no Microsoft Store and so no winget. The programs come from winget's ca
 pinget, MIT licence), a portable winget client: one signed exe, no Store, no runtime libraries. Settled 6 Dec 2026: pinget first,
 Chocolatey as backup; the winget files and `Tools\Download-Winget.ps1` are gone.
 
-- **The pin.** Version 0.15.0, its address and the zip's SHA-256 are written in `Deploy\Common.ps1` (`$PingetPin`, the same pin
+- **The pin.** Version 0.16.0, its address and the zip's SHA-256 are written in `Deploy\Common.ps1` (`$PingetPin`, the same pin
   as Ianitor's builder). `Tools\Download-Pinget.ps1` fetches it into `Deploy\Pinget`; without it the engine downloads the same
   file. Either way the zip must have that SHA-256 and `pinget.exe` a valid signature from Devolutions, or it is not used.
 - **Where it stays.** `C:\Program Files\pinget`, on the PATH of every account, so users can install with it later.

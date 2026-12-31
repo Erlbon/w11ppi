@@ -41,14 +41,14 @@ function Get-SourceId {
 }
 
 # pinget (Devolutions, MIT): the portable winget client that installs the programs (pinget first, Chocolatey as backup: settled
-# 6 Dec 2026). The same pin as Ianitor's builder (IanitorBuild.ps1, $IbPinget): v0.15.0 was still the newest release on 6 Dec 2026.
+# 6 Dec 2026). The same pin as Ianitor's builder (IanitorBuild.ps1, $IbPinget).
 # Tools\Download-Pinget.ps1 puts it on the stick (Deploy\Pinget); the engine downloads it itself when the stick has none. Either
 # way the zip must have this SHA256 and pinget.exe a valid signature from Devolutions, or it is not used.
 $PingetPin = [pscustomobject]@{
-    Version = '0.15.0'
-    Url     = 'https://github.com/Devolutions/pinget/releases/download/v0.15.0/pinget-windows-x64.zip'
-    Sha256  = 'DA186B642024A1213DD83FC749A90CB8F0E195919F728C919D28F99C1C1F278F'
-    Size    = 7689071
+    Version = '0.16.0'
+    Url     = 'https://github.com/Devolutions/pinget/releases/download/v0.16.0/pinget-windows-x64.zip'
+    Sha256  = '619F8969D562498E01A6E9E82ACC26805ACBAB322DCD5F2EC2C2A12634EC9603'
+    Size    = 7391385
     Signer  = 'O=DEVOLUTIONS INC.'
 }
 
